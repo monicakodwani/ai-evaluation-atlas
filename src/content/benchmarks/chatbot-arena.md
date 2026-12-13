@@ -4,18 +4,20 @@ title: Chatbot Arena
 aliases:
   - LMArena
 entry_type: benchmark
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   A public platform where people compare two anonymous model responses and
-  vote for the one they prefer, with votes aggregated into Elo-style
-  rankings. It measures aggregate human preference, which is not the same
+  vote for the one they prefer, with votes aggregated into a model
+  ranking. It measures aggregate human preference, which is not the same
   construct as correctness, safety, or quality.
 definition: >-
   Chatbot Arena collects pairwise human preference judgments; visitors
   converse with two unidentified models on prompts of their own choosing and
-  vote for the preferred response, and the platform aggregates votes into an
-  Elo-style rating per model. The instrument is a live crowd-preference
+  vote for the preferred response, and the platform aggregates votes into a
+  per-model rating. The operators' 2024 description bases the ranking on
+  the Bradley-Terry model; the ratings are often loosely called Elo scores.
+  The platform now operates under the name LMArena. The instrument is a live crowd-preference
   ranking, not a fixed item set with reference answers.
 claimed_constructs:
   - capability
@@ -41,6 +43,7 @@ scoring_mechanisms:
   - human-rating
 evidence_class: research-convention
 maturity: common-contested
+human_involvement: human-led
 access_model: fully-open
 strengths:
   - Uses real human judgments on self-chosen prompts rather than a fixed
@@ -55,9 +58,13 @@ limitations:
     safety.
   - The voting population is self-selected, and its prompts and preferences
     are not representative of any particular deployment population.
-  - The platform has faced allegations that rankings can be gamed, which its
-    operators dispute; the dispute itself is unresolved in the sources
-    reviewed.
+  - A 2025 critique reports undisclosed private testing of multiple model
+    variants before release, selective disclosure of the best result, and
+    higher sampling rates for proprietary models. The operators reply that
+    the critique contains incorrect claims and that a pre-release testing
+    policy has existed since March 2024, while committing to state those
+    rules more explicitly. The Atlas does not adjudicate the contested
+    figures.
   - Rankings compress heterogeneous prompts, users, and criteria into one
     ordering, hiding what any given rating difference consists of.
 appropriate_claims:
@@ -140,17 +147,23 @@ related_entries:
   - construct-validity
 related_guides:
   - benchmarks-and-their-limits
-primary_sources: []
+primary_sources:
+  - src-chiang-2024-chatbot-arena
+  - src-zheng-2023-llm-judge
 secondary_sources:
+  - src-singh-2025-leaderboard-illusion
+  - src-lmarena-2025-response
   - src-miller-2024-error-bars
 source_status: >-
-  Drafted from working research reports, which associate the platform's
-  origins with the MT-Bench and Chatbot Arena paper by Zheng et al.; a
-  source record for that paper still needs to be created and verified.
-  Gaming allegations and the operators' dispute of them are reported
-  second-hand and unverified.
+  Reviewed 2026-12-13. The platform's design, its Bradley-Terry ranking,
+  and its origin in the MT-Bench and Chatbot Arena paper are checked
+  against the two primary sources. The gaming critique and the operators'
+  reply are each checked against their own text; the figures they dispute
+  are not independently verified. Claims that preference tracks style,
+  verbosity, and confidence, and the note on published uncertainty
+  intervals, still rest on working research reports.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - leaderboard

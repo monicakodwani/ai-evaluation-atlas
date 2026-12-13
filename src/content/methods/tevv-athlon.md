@@ -24,8 +24,8 @@ definition: >-
   collecting, and analyzing information from Events). Appendices catalog
   selected benchmarks, red-teaming methods, and user/field-testing
   methods. It remains an Initial Public Draft: the comment period closed
-  6 October 2026 and no final version had been published as of
-  11 November 2026.
+  6 October 2026 and the NIST program page still described it as an
+  Initial Public Draft when rechecked on 13 December 2026.
 why_it_matters: >-
   TEVV-Athlon is the closest thing to a general-purpose "how to design an
   AI evaluation" methodology any government has published, and it
@@ -150,7 +150,7 @@ source_status: >-
   September 2026 "Super Intelligence" terminology order and URLs may
   change.
 created: 2026-11-11
-last_reviewed: 2026-11-11
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - nist
@@ -170,7 +170,7 @@ because no single event predicts overall fitness for purpose.
 
 The framework's own status is a teaching point. It reached Initial Public
 Draft in August 2026, closed comments in October, and had no final version
-as of November 2026. A policymaker citing "the NIST evaluation framework"
+as of mid-December 2026. A policymaker citing "the NIST evaluation framework"
 should know that the US government's most general evaluation-design
 methodology is, at this writing, a proposal — evidence of where official
 thinking is heading, not settled practice anyone has been audited against.

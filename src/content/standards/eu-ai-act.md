@@ -199,11 +199,12 @@ source_status: >-
   Timeline and enforcement facts come from the Commission's official FAQ
   (fetched November 2026); Article 55 wording was checked against the AI
   Act Explorer. Unverified: the Digital Omnibus amending regulation's
-  number (reported as (EU) 2026/1744, single-source), Annex IV/VI/VII
+  number (reported as (EU) 2026/1744, now by several secondary legal
+  sources but still not checked against EUR-Lex), Annex IV/VI/VII
   exact wording (not re-fetched from EUR-Lex), standards-pipeline enquiry
   outcomes (unofficial tracker), and notified-body designation counts.
 created: 2026-11-11
-last_reviewed: 2026-11-11
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - regulation

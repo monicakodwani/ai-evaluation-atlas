@@ -68,6 +68,7 @@ known_failure_modes:
   - Silent provider-side model updates behind stable API names.
   - Reported numbers produced with undisclosed prompt engineering.
 related_entries:
+  - evaluation-reporting-schemas
   - reliability
   - lm-evaluation-harness
   - helm-infrastructure

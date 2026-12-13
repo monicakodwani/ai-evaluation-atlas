@@ -4,7 +4,7 @@ title: Construct validity
 aliases:
   - Measurement validity
 entry_type: concept
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   Whether an evaluation instrument actually measures the property it is named
@@ -113,9 +113,10 @@ debates:
       build, not whether one is needed.
 validity_evidence: >-
   Working research reports characterize construct validity in AI evaluation
-  as usually assumed rather than established; a large meta-review of
-  benchmark papers reportedly found contested or unclear construct
-  definitions to be common. Specific figures need verification.
+  as usually assumed rather than established. A systematic review of 445
+  LLM benchmark papers found that 78.2% defined the phenomenon they
+  measure, that 47.8% of those definitions were contested, and that 53.4%
+  presented evidence for their benchmark's construct validity.
 known_failure_modes:
   - Construct underrepresentation — the instrument samples only the easily
     scored part of a property, such as mechanically checkable instructions
@@ -143,11 +144,13 @@ primary_sources:
 secondary_sources:
   - src-bean-2025-benchmark-review
 source_status: >-
-  Drafted from working research reports; the evaluation-science position and
-  meta-review figures are cited there but not yet checked against primary
-  sources.
+  Reviewed 2026-12-13. The meta-review figures are checked against the
+  review's full text, and the evaluation-science position against its arXiv
+  abstract. The broader characterization of benchmark papers lacking
+  content, criterion, convergent, or discriminant evidence still rests on
+  working research reports.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - measurement

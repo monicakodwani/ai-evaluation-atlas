@@ -4,7 +4,7 @@ title: AI Incident Database
 aliases:
   - AIID
 entry_type: observatory
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   A public, downloadable database of reported AI incidents and near-harms
@@ -12,9 +12,10 @@ summary: >-
 definition: >-
   The AI Incident Database collects reports of alleged harms and near-harms
   involving AI systems, drawn from news coverage, reports, and submissions,
-  and organizes them for search and analysis. The working reports attribute
-  its operation to the Responsible AI Collaborative, with origins connected
-  to Partnership on AI support.
+  and organizes them for search and analysis. It is run by
+  the Responsible AI Collaborative; the database's own documentation
+  credits Partnership on AI staff with significant contributions to its
+  early stages.
 why_it_matters: >-
   Almost everything else in evaluation happens before deployment; incident
   databases are one of the few public records of what actually goes wrong
@@ -43,6 +44,7 @@ scoring_mechanisms:
   - observed-outcome
 evidence_class: emerging
 maturity: emerging
+human_involvement: human-led
 organization: Responsible AI Collaborative
 access_model: fully-open
 strengths:
@@ -102,12 +104,15 @@ related_entries:
   - evaluation-drift
 related_guides:
   - evaluation-after-deployment
+primary_sources:
+  - src-aiid-about
 source_status: >-
-  Drafted from working research reports; operator details and
-  characterizations need verification against the database's own
-  documentation.
+  Reviewed 2026-12-13. The operator and the early Partnership on AI
+  connection are checked against the database's About page. Inclusion
+  criteria, editorial process, and the characterizations of what the
+  records can support still rest on working research reports.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - incidents

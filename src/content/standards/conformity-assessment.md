@@ -41,6 +41,7 @@ scoring_mechanisms:
   - policy-rule-checking
 evidence_class: formal-standard
 maturity: established
+human_involvement: human-led
 strengths:
   - Ties evaluation to explicit, citable requirements rather than ad hoc
     judgment.
@@ -129,7 +130,7 @@ source_status: >-
   while Annex-level wording and standards-pipeline vote outcomes remain
   unverified against primary texts.
 created: 2026-07-31
-last_reviewed: 2026-11-11
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - certification

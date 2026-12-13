@@ -5,7 +5,7 @@ aliases:
   - Evaluation reliability
   - Measurement consistency
 entry_type: concept
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   The consistency of an evaluation result under repetition — across random
@@ -115,11 +115,13 @@ debates:
       on contested ones as structure to report. The working reports treat
       this as an open methodological question, not settled practice.
 reliability_evidence: >-
-  Meta-research summarized in working reports indicates that uncertainty
-  reporting and inter-rater reliability are uncommon in benchmark and
-  human-evaluation papers; one review of crowd-sourced annotation reportedly
-  found chance-corrected agreement below conventional thresholds in every
-  dataset examined. Figures need verification against primary sources.
+  A systematic review of 445 LLM benchmark papers found that 16.0% used
+  uncertainty estimates or statistical tests to compare results. Working
+  reports also describe inter-rater reliability as rarely reported in
+  human-evaluation papers, and cite one review of crowd-sourced annotation
+  as finding chance-corrected agreement below conventional thresholds in
+  every dataset examined; that review has not been located and the claim
+  remains unverified.
 known_failure_modes:
   - Single-run reporting, where stochastic variance is silently absorbed
     into the headline number.
@@ -143,12 +145,17 @@ primary_sources:
 secondary_sources:
   - src-bean-2025-benchmark-review
   - src-miller-2024-error-bars
+  - src-yao-2024-tau-bench
 source_status: >-
-  Drafted from working research reports; quantitative claims about how
-  rarely reliability is reported, and specific agreement figures, are not
-  yet verified against primary sources.
+  Reviewed 2026-12-13. The 16.0% statistical-testing figure, the repeated-trial
+  agent result, and the clustered-standard-error point are checked against
+  their sources. An earlier draft called the agent result an independent
+  analysis; it is the benchmark authors' own result on one domain. The
+  claim about crowd-sourced annotation agreement could not be traced to a
+  source and remains unverified, as do the general claims about how rarely
+  reliability practices are used.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - measurement
@@ -173,11 +180,12 @@ interactions. Generalizability theory, imported from psychometrics, treats
 these as crossed variance components and estimates each one's share, which
 tells an evaluator whether more items, more prompt variants, or more raters
 would tighten the estimate. Working reports describe this as a promising
-import with only early adoption, and note cautionary findings: one
-independent analysis of agent evaluations reportedly saw success rates fall
-from roughly 60 percent on a single run to roughly 25 percent across eight
-consecutive runs, and analyses of clustered standard errors suggest naive
-intervals can be several times too narrow. These figures are unverified.
+import with only early adoption. Two cautionary findings are sourced. The
+authors of one agent benchmark report an agent passing 61 percent of tasks
+in one domain on a single trial but as few as 25 percent on all eight of
+eight trials. And a statistical treatment of evaluations shows that when
+questions come in related groups, naive standard errors are inconsistent
+and previously reported intervals were likely too narrow.
 
 ### Reliability of human judgment
 

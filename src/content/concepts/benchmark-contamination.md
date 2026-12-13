@@ -5,7 +5,7 @@ aliases:
   - Data contamination
   - Test-set leakage
 entry_type: concept
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   Benchmark test items, or close variants of them, appearing in a model's
@@ -111,15 +111,21 @@ related_entries:
   - livebench
 related_guides:
   - benchmarks-and-their-limits
-primary_sources: []
+primary_sources:
+  - src-xu-2025-infini-gram-mini
 secondary_sources:
   - src-hendrycks-2021-mmlu
+  - src-openai-2026-swe-bench-verified-contamination
 source_status: >-
-  Drafted from working research reports. The specific contamination studies
-  behind the reported dirty-rate figures are not yet identified or checked;
-  all quantitative claims in this entry are hedged and unverified.
+  Reviewed 2026-12-13. The dirty-rate figures are now traced to their source
+  and checked against its full text; they match the earlier hedged
+  description (roughly a quarter of MMLU, roughly a third of ARC-Challenge).
+  The coding-benchmark finding is a developer's own analysis. Statements
+  about how rarely contamination checks are run, and the characterization
+  of detection methods as partial signals, still rest on working research
+  reports.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - contamination
@@ -136,15 +142,14 @@ whose meaning has changed while its name has not.
 
 ### Scale of the problem, as reported
 
-Working research reports describe double-digit "dirty" rates for older
-public benchmarks. One contamination analysis using exact n-gram search
-against a large modern corpus reportedly found roughly a quarter of MMLU
-items and roughly a third of ARC-Challenge items affected, and reported
-that newer sets begin clean but accumulate contamination as their items
-enter web crawls. These figures are drawn from working material and have
-not been verified against the underlying studies; the direction of the
-finding — pervasive exposure for aged public sets — is consistent across
-the reports.
+One contamination analysis using exact-match search against large web
+corpora reports 27.7 percent of sampled MMLU entries and 32.6 percent of
+ARC-Challenge entries as "dirty" against a corpus with a 2022 cutoff, and
+reports that newer benchmarks are gradually becoming contaminated in more
+recent crawls. The method detects exact string overlap only, so it says
+nothing about paraphrased exposure. Separately, the co-creator of one
+coding benchmark reports that every frontier model it tested could
+reproduce reference fixes or problem details for some tasks.
 
 ### Detection and design responses
 

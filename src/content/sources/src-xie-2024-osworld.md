@@ -1,17 +1,24 @@
 ---
 id: src-xie-2024-osworld
-title: OSWorld (benchmark paper)
+title: "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments"
 authors:
-  - Xie et al.
+  - Tianbao Xie
+  - et al.
 year: 2024
 source_type: benchmark-paper
 peer_review_status: unknown
-verification_status: unverified
+publication: arXiv:2404.07972
+url: https://arxiv.org/abs/2404.07972
+accessed: 2026-12-13
+verification_status: verified
 notes: >-
-  The paper introducing OSWorld, cited in the working research reports as a
-  peer-reviewed computer-use agent benchmark using real operating-system
-  applications. Exact title, author list, venue, and identifiers need
-  confirmation before this record is marked verified.
+  The paper introducing OSWorld. Checked against the arXiv abstract: a real
+  computer environment across Ubuntu, Windows, and macOS with a benchmark
+  of 369 tasks, each with an initial-state setup and a custom
+  execution-based evaluation script; the authors report humans completing
+  over 72.36% of tasks against 12.24% for the best model at the time. The
+  arXiv record states no venue; the earlier description of this paper as
+  peer-reviewed was not confirmed.
 related_entries:
   - osworld
   - agent-trajectory-evaluation

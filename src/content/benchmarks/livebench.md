@@ -3,17 +3,19 @@ id: livebench
 title: LiveBench
 aliases: []
 entry_type: benchmark
-status: needs-verification
+status: partially-verified
 content_status: stub
 summary: >-
   A rotating benchmark that regularly introduces fresh items scored by
   objective rules, designed to limit training-data contamination rather
   than to eliminate it.
 definition: >-
-  LiveBench releases new test items on a rolling basis and scores them with
-  automated, objective grading rather than model or human judgment. The
-  working reports describe it as a contamination-limited design — items
-  are fresh at release, so scores are less likely to be inflated by direct
+  LiveBench adds and updates questions monthly, drawing on recent
+  information sources, and scores answers automatically against objective
+  ground-truth values rather than by model or human judgment. Its tasks
+  span math, coding, reasoning, language, instruction following, and data
+  analysis. The authors describe it as a contamination-limited design —
+  items are fresh at release, so scores are less likely to be inflated by direct
   training exposure than scores on long-public static benchmarks.
 why_it_matters: >-
   Rotating item pools are the field's main structural answer to benchmark
@@ -132,16 +134,16 @@ related_entries:
 related_guides:
   - benchmarks-and-their-limits
   - evaluation-is-measurement
-primary_sources: []
+primary_sources:
+  - src-white-2024-livebench
 secondary_sources: []
 source_status: >-
-  Stub drafted from working research reports only. The reports attribute
-  the benchmark to White et al. ("LiveBench: A Challenging,
-  Contamination-Limited LLM Benchmark", 2024/2025); no source record has
-  been created or checked, and the description of scoring and release
-  mechanics needs verification against the primary paper.
+  Reviewed 2026-12-13. The update cadence, question sources, objective
+  scoring, and task areas are checked against the introducing paper's arXiv
+  abstract. The limitations listed here are editorial analysis and are not
+  drawn from a checked source.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - contamination

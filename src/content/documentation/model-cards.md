@@ -5,7 +5,7 @@ aliases:
   - Model card
   - Model reporting
 entry_type: documentation
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   A structured disclosure genre for trained models — intended use,
@@ -124,6 +124,7 @@ known_failure_modes:
   - Marketing capture, where the card is written from communications
     priorities rather than evaluation records.
 related_entries:
+  - evaluation-reporting-schemas
   - system-cards
   - standards-and-assurance
   - impact-assessment
@@ -137,12 +138,14 @@ primary_sources:
   - src-mitchell-2019-model-cards
 secondary_sources: []
 source_status: >-
-  Drafted from working research reports. The attribution to Mitchell et
-  al. (2019) and the characterization of typical disclosure gaps are drawn
-  from those reports and not yet checked against the original paper or a
-  systematic sample of published cards.
+  Reviewed 2026-12-13. The attribution and the genre's stated contents
+  (intended use, evaluation procedures, and benchmarked performance across
+  demographic and intersectional groups) are checked against the
+  introducing paper's arXiv abstract. The characterization of typical
+  disclosure gaps in published cards still rests on working research
+  reports, not on a systematic sample.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - documentation

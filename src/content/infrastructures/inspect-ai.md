@@ -4,7 +4,7 @@ title: Inspect AI
 aliases:
   - Inspect
 entry_type: infrastructure
-status: needs-verification
+status: partially-verified
 content_status: stub
 summary: >-
   An open-source evaluation framework released by the UK AI Security
@@ -121,11 +121,12 @@ questions_to_ask:
   - In the claim being made, is the harness or the instrument doing the
     evidential work — and does the claim confuse the two?
 adoption_evidence: >-
-  Working research reports describe Inspect as released by the UK AI
-  Security Institute and adopted by several frontier developers, alongside
-  companion releases described as a community benchmark repository and an
-  evaluation engineering playbook. These adoption claims come from working
-  research material and have not been independently verified.
+  The official documentation states that Inspect is developed by the UK AI
+  Security Institute and Meridian Labs and released as open source under
+  the MIT License. Working research reports describe adoption by several
+  frontier developers, alongside companion releases described as a
+  community benchmark repository and an evaluation engineering playbook;
+  those adoption claims have not been independently verified.
 related_entries:
   - uk-ai-security-institute
   - lm-evaluation-harness
@@ -140,11 +141,13 @@ primary_sources:
   - src-uk-aisi-inspect
 secondary_sources: []
 source_status: >-
-  Stub drafted from working research reports; the framework repository and
-  official documentation have not yet been checked directly, and adoption
-  claims are unverified.
+  Reviewed 2026-12-13. The developers, the open-source license, the
+  composable dataset, agent, tool, and scorer structure, and sandboxed
+  execution are checked against the official documentation and the
+  repository's license file. Adoption claims are unverified. The entry
+  remains a stub.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - harness

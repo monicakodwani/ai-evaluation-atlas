@@ -38,6 +38,7 @@ scoring_mechanisms:
   - policy-rule-checking
 evidence_class: industry-practice
 maturity: emerging
+human_involvement: human-led
 strengths:
   - Puts capability, safety, and limitation claims on the public record,
     where they can be scrutinized, compared, and cited.
@@ -99,6 +100,7 @@ known_failure_modes:
   - Cards communicating selected favorable findings while the evidentiary
     details needed for scrutiny remain internal.
 related_entries:
+  - evaluation-reporting-schemas
   - model-cards
   - standards-and-assurance
   - foundation-model-transparency-index
@@ -109,7 +111,7 @@ source_status: >-
   Drafted from working research reports. Genre history and disclosure-gap
   findings not yet verified against primary sources.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - documentation

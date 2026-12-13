@@ -1,20 +1,27 @@
 ---
 id: src-casper-2024-black-box-audits
-title: Black-Box Access Is Insufficient for Rigorous AI Audits
-authors: []
+title: Black-Box Access is Insufficient for Rigorous AI Audits
+authors:
+  - Stephen Casper
+  - Carson Ezell
+  - et al.
 year: 2024
-source_type: preprint
-peer_review_status: unknown
-verification_status: unverified
+source_type: peer-reviewed-article
+peer_review_status: peer-reviewed
+publication: arXiv:2401.14446 (ACM FAccT 2024 per the arXiv record)
+url: https://arxiv.org/abs/2401.14446
+accessed: 2026-12-13
+verification_status: verified
 notes: >-
-  Cited in the Atlas working research as "Casper et al., 2024" for the
-  argument that black-box (API-only) access is insufficient for rigorous AI
-  audits, and that meaningful assurance requires deeper access — to training
-  data, weights, or model internals. Most third-party assessment today relies
-  on public information and API access, which the paper argues is inadequate.
-  Full author list, publication venue, peer-review status, DOI, and URL all
-  need confirmation against the original before this record is marked
-  verified.
+  Checked against the arXiv abstract (v3). The authors distinguish
+  black-box access (query and observe outputs), white-box access (weights,
+  activations, gradients), and outside-the-box access (methodology, code,
+  documentation, data, deployment details, internal evaluation findings),
+  and conclude that transparency about auditor access is necessary to
+  interpret audit results and that white- and outside-the-box access allow
+  substantially more scrutiny than black-box access alone. The venue is
+  taken from the arXiv record's journal reference; the proceedings page
+  was not separately checked.
 related_entries:
   - standards-and-assurance
   - conformity-assessment

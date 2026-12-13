@@ -2,7 +2,7 @@
 id: ai-judge-bias
 title: AI-judge bias
 entry_type: concept
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   Documented systematic biases of AI models used as judges — position,
@@ -100,10 +100,13 @@ related_guides:
 primary_sources:
   - src-zheng-2023-llm-judge
 source_status: >-
-  Drafted from working research reports; specific bias magnitudes are
-  reported there but not yet verified against the original studies.
+  Reviewed 2026-12-13. The three named biases (position, verbosity, and
+  self-enhancement) are checked against the abstract of the foundational
+  LLM-as-a-judge paper. Specific bias magnitudes and the mitigation findings
+  still rest on working research reports and are not verified against the
+  original studies.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - ai-judge

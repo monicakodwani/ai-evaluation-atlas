@@ -4,7 +4,7 @@ title: Foundation Model Transparency Index
 aliases:
   - FMTI
 entry_type: observatory
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   A scored assessment by Stanford CRFM of how much foundation-model
@@ -12,7 +12,8 @@ summary: >-
 definition: >-
   The index scores major foundation-model developers against a rubric of
   disclosure indicators — covering data, compute, model properties, and
-  downstream use — based on public documentation. Unlike most observatories
+  downstream use — based on public documentation and, since the
+  2024 edition, reports submitted by developers. Unlike most observatories
   it applies an explicit scoring framework, but what it scores is
   disclosure: what developers say, not whether what they say is true or
   whether the underlying practice is adequate.
@@ -35,6 +36,7 @@ scoring_mechanisms:
   - policy-rule-checking
 evidence_class: emerging
 maturity: emerging
+human_involvement: human-led
 organization: Stanford Center for Research on Foundation Models
 access_model: fully-open
 strengths:
@@ -42,15 +44,18 @@ strengths:
     and repeatable across editions.
   - Creates comparative pressure on developers by making disclosure gaps
     visible and citable.
-  - Annual editions support trend claims about disclosure; the reports
-    describe the most recent edition finding average transparency declining,
-    especially around training data, compute, and post-deployment impact
-    (figures need verification).
+  - Annual editions support trend claims about disclosure. The average
+    score rose from 37 to 58 out of 100 between the 2023 and 2024
+    editions, then fell to 40 in 2025, with developers most opaque about
+    training data, training compute, and post-deployment usage and impact.
 limitations:
   - Measures disclosure, not truth or substantive safety — a developer can
     score well by documenting practices the index cannot verify.
-  - Depends on public documentation and, in part, developer-provided
-    inputs, per the reports.
+  - The evidence base changed between editions. The 2023 edition scored
+    publicly available information; from 2024 developers submitted
+    reports, which the authors say drove much of that year's increase.
+    The 2025 edition also added indicators, so year-on-year averages are
+    not like-for-like.
   - Rubric choices embed judgments about what transparency means that are
     themselves contestable.
 appropriate_claims:
@@ -97,11 +102,18 @@ related_entries:
   - oecd-ai
 related_guides:
   - from-model-scores-to-system-assurance
+primary_sources:
+  - src-bommasani-2023-fmti
+  - src-bommasani-2024-fmti
+  - src-wan-2025-fmti
 source_status: >-
-  Drafted from working research reports; rubric details and edition
-  findings need verification against the index's publications.
+  Reviewed 2026-12-13. The indicator count, the developers scored, the
+  change in method between the 2023 and 2024 editions, and the average
+  scores for all three editions are checked against the arXiv abstracts.
+  The full papers and per-developer reports were not read. Whether the 2025
+  edition kept the developer-report method was not checked.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - transparency

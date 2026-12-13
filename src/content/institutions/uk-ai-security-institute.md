@@ -5,7 +5,7 @@ aliases:
   - AISI
   - UK AI Safety Institute
 entry_type: institution
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   A UK government body that runs pre-deployment and safety evaluations of
@@ -125,14 +125,16 @@ primary_sources:
   - src-aisi-2024-early-lessons
   - src-aisi-2025-frontier-trends
 source_status: >-
-  Updated from November 2026 research: Inspect documentation and the
-  GOV.UK Frontier AI Trends factsheet were fetched directly; the "Early
-  lessons" methodology summary rests on partially JavaScript-blocked page
-  retrieval and its source record remains unverified. The widely cited
-  "more than 30 systems tested" figure appears only in secondary coverage,
-  not the official factsheet, and is deliberately not stated here.
+  Reviewed 2026-12-13. Inspect documentation and the GOV.UK Frontier AI
+  Trends factsheet were fetched directly in November 2026. The "Early
+  lessons" page was fetched cleanly this time and its source record is now
+  verified: publication date, the rename date, preregistration, Helpful
+  Only model access, and the tiered testing model are confirmed. The widely
+  cited "more than 30 systems tested" figure appears only in secondary
+  coverage, not the official factsheet, and is deliberately not stated
+  here.
 created: 2026-07-31
-last_reviewed: 2026-11-11
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - government

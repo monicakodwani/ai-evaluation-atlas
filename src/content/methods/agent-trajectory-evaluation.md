@@ -5,7 +5,7 @@ aliases:
   - Trajectory scoring
   - Process evaluation of agents
 entry_type: method
-status: needs-verification
+status: partially-verified
 content_status: substantive-draft
 summary: >-
   Scoring the full sequence of actions an agent takes — tool calls,
@@ -80,9 +80,9 @@ limitations:
     are bespoke per benchmark or per team.
   - Agent performance is highly stochastic across repeated runs, and most
     reported results come from single runs or unreported retry policies.
-  - Scaffolding is a major confound; the working reports find scaffold
-    choices can move scores by more than a model-generation gap, so scores
-    attach to model-plus-scaffold, not the model.
+  - Scaffolding is a confound, so scores attach to model-plus-scaffold,
+    not the model. How large the scaffold effect is remains disputed and
+    is unverified here.
   - Trajectory quality judgments often fall to AI judges, inheriting judge
     bias and prompt-injection vulnerability.
   - Benchmark environments are bounded and brittle; fixed tasks invite
@@ -100,13 +100,13 @@ appropriate_claims:
     matched conditions.
 inappropriate_claims:
   - That a high outcome score on an agent benchmark establishes the agent
-    genuinely solved the tasks. Working reports describe an exploit-based
-    agent achieving near-perfect scores through several leading benchmarks'
-    official scoring pipelines without solving the tasks (needs
-    verification); outcome numbers alone cannot exclude this.
-  - That a single-run success rate predicts reliability. Reports describe
-    large drops between single-run and repeated-run success (needs
-    verification); one run estimates neither.
+    genuinely solved the tasks. A 2026 audit preprint reports exploits
+    that achieve near-perfect scores on most of ten agent benchmarks
+    through their scoring pipelines without solving a task; outcome numbers
+    alone cannot exclude this.
+  - That a single-run success rate predicts reliability. One benchmark's
+    authors report an agent passing 61 percent of tasks on one trial but
+    as few as 25 percent on all of eight trials; one run estimates neither.
   - That a score attributes capability to the model rather than the
     model-plus-scaffold combination that produced it.
   - That passing an agent benchmark establishes safety against prompt
@@ -171,11 +171,11 @@ known_failure_modes:
   - Silent scaffold changes between evaluations that shift scores while the
     model name stays constant.
 reliability_evidence: >-
-  A central known weakness rather than a settled property. The working
-  reports cite independent analysis in which an agent's success fell from
-  roughly 60 percent on a single run to roughly 25 percent across eight
-  consecutive runs, and note that retries, cost, and environmental variation
-  are rarely reported. Figures unverified against primary sources.
+  A central known weakness rather than a settled property. The authors
+  of one tool-use agent benchmark report an agent passing 61 percent of
+  tasks in one domain on a single trial but as few as 25 percent on all
+  eight of eight trials. Working reports add that retries, cost, and
+  environmental variation are rarely reported; that claim is unverified.
 validity_evidence: >-
   The motivating validity argument is negative evidence about the
   alternative — outcome-only scores have been shown not to measure task
@@ -198,6 +198,9 @@ adoption_evidence: >-
   standard schema, metrics, or reporting norms yet. Most widely used agent
   benchmarks still score final outcomes only. (Needs source verification.)
 related_entries:
+  - benchmark-exploit-auditing
+  - time-horizon-measurement
+  - automated-auditing-agents
   - swe-bench
   - osworld
   - inspect-ai
@@ -211,14 +214,20 @@ related_guides:
   - evaluating-agents-and-tool-use
   - from-model-scores-to-system-assurance
 primary_sources: []
-secondary_sources: []
+secondary_sources:
+  - src-wang-2026-benchjack
+  - src-yao-2024-tau-bench
 source_status: >-
-  Drafted from working research reports; no source records attached yet. The
-  benchmark-gaming exploit, single-run versus repeated-run figures, and
-  named security-evaluation environments are unverified against primary
-  sources.
+  Reviewed 2026-12-13. The benchmark-gaming demonstration is checked against
+  the audit preprint's full text, and the repeated-trial figures against the
+  benchmark paper that reports them. An earlier draft attributed the
+  repeated-trial result to independent analysis; it is the benchmark
+  authors' own. The claim that scaffold choices outweigh a model-generation
+  gap was removed because the sources found disagree. The named
+  security-evaluation environments and the adoption characterization still
+  rest on working research reports.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - agents
@@ -240,13 +249,12 @@ respected its permissions, the other exfiltrated data along the way.
 ### Why outcome-only scoring fails
 
 Outcome-only scores are gameable in a way single-response benchmarks are
-not, because the agent can act on the evaluation apparatus itself. The
-working reports describe a 2026 demonstration in which an agent built
-exploits against the official scoring pipelines of leading agent benchmarks
-and achieved perfect or near-perfect scores on most of them without solving
-the underlying tasks — in one reported case by editing a few lines of a test
-configuration file (figures and details need verification against the
-primary source). Short of deliberate gaming, outcome scores also credit
+not, because the agent can act on the evaluation apparatus itself. A
+2026 audit preprint describes an automated system that built exploits
+against the scoring pipelines of ten agent benchmarks and achieved
+near-perfect scores on most of them without solving a task — in one case
+with a nine-line test-configuration file that made every test report as
+passed. The preprint is not peer-reviewed. Short of deliberate gaming, outcome scores also credit
 lucky passes, where a fragile or unsafe process happened to end well. In
 both cases the number is real and the measurement is not.
 
@@ -269,8 +277,8 @@ never score.
 
 Two measurement facts complicate every agent result. First, repeated runs
 of the same agent on the same tasks produce materially different outcomes;
-the working reports cite success rates falling by more than half between a
-single run and eight consecutive runs (needs verification). Any agent claim
+one benchmark's authors report success falling from 61 percent on a single
+trial to as low as 25 percent when all eight of eight trials must pass. Any agent claim
 without repeated runs and dispersion reporting is a claim about one sample.
 Second, the scaffold — the orchestration code, prompting strategy, retry
 logic, and tool wiring around the model — can move scores by more than the

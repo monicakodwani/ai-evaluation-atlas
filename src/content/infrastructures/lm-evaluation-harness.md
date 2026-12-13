@@ -5,7 +5,7 @@ aliases:
   - lm-eval-harness
   - EleutherAI evaluation harness
 entry_type: infrastructure
-status: needs-verification
+status: partially-verified
 content_status: stub
 summary: >-
   EleutherAI's open-source harness for executing language-model benchmarks
@@ -140,10 +140,11 @@ debates:
       treat cross-harness score differences as a known but imperfectly
       quantified phenomenon.
 adoption_evidence: >-
-  Working research reports describe lm-evaluation-harness as the academic
-  standard or default harness for benchmark execution. This is an adoption
-  characterization from working material, not an independently verified
-  usage statistic.
+  The repository's README states that the harness is the backend for a
+  widely used public leaderboard and has been used in hundreds of papers.
+  That is the maintainers' own claim. Working research reports go further
+  and call it the academic default; that characterization is not an
+  independently verified usage statistic.
 related_entries:
   - benchmark-based-evaluation
   - inspect-ai
@@ -157,10 +158,12 @@ primary_sources:
   - src-eleutherai-lm-eval-harness
 secondary_sources: []
 source_status: >-
-  Stub drafted from working research reports; the repository and its
-  documentation have not yet been checked directly.
+  Reviewed 2026-12-13. The project description, license, and the existence
+  of a decontamination feature are checked against the repository. Adoption
+  statements are the maintainers' own and are labelled as such. The entry
+  remains a stub.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - harness

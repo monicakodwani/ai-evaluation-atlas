@@ -3,7 +3,7 @@ id: harmbench
 title: HarmBench
 aliases: []
 entry_type: benchmark
-status: needs-verification
+status: partially-verified
 content_status: stub
 summary: >-
   A standardized evaluation framework for automated red teaming and robust
@@ -13,7 +13,11 @@ summary: >-
 definition: >-
   HarmBench pairs a set of designated harmful behaviors with standardized
   attack methods and scores outcomes as attack success rates using a
-  standardized automated judge. The working reports describe its
+  standardized automated judge. The introducing paper describes 510
+  behaviors in four functional and seven semantic categories, judged by a
+  fine-tuned Llama 2 13B classifier (a hashing-based classifier handles
+  copyright behaviors), and an initial comparison of 18 red-teaming methods
+  against 33 target models and defenses. The working reports describe its
   contribution as reproducibility — a common taxonomy and attack protocol
   that makes red-teaming results comparable across models and attack
   pipelines — rather than coverage of all possible attacks.
@@ -162,17 +166,16 @@ related_guides:
   - red-teaming-versus-risk-estimation
   - ai-as-a-judge
   - benchmarks-and-their-limits
-primary_sources: []
+primary_sources:
+  - src-mazeika-2024-harmbench
 secondary_sources: []
 source_status: >-
-  Minimal stub — support in the working reports is thin beyond the framing
-  above. The reports attribute the benchmark to Mazeika et al.
-  ("HarmBench: A Standardized Evaluation Framework for Automated Red
-  Teaming and Robust Refusal", 2024); no source record has been created or
-  checked. The behavior taxonomy, attack methods, and judge design need
-  verification against the primary paper before this entry is expanded.
+  Reviewed 2026-12-13. The behavior count, category structure, judge
+  design, and the scale of the initial comparison are checked against the
+  introducing paper. The entry remains a stub; claims about guardrails and
+  adaptive attackers still rest on working research reports.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - red-teaming

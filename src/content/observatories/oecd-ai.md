@@ -4,7 +4,7 @@ title: OECD.AI Policy Observatory
 aliases:
   - OECD AI Policy Observatory
 entry_type: observatory
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   The OECD's public observatory aggregating AI policies, indicators,
@@ -12,7 +12,7 @@ summary: >-
 definition: >-
   OECD.AI collects and publishes comparable information about national AI
   policies, trends and indicators, and — through an associated incidents
-  monitor described in the reports — reported AI incidents and hazards
+  monitor, which describes itself as an automated media monitor in beta — reported AI incidents and hazards
   derived from public sources. It is an aggregation and comparison
   platform: it documents the AI landscape rather than testing systems.
 claimed_constructs:
@@ -89,11 +89,15 @@ related_entries:
   - foundation-model-transparency-index
 related_guides:
   - evaluation-after-deployment
+primary_sources:
+  - src-oecd-aim
 source_status: >-
-  Drafted from working research reports; scope details need verification
-  against OECD.AI's own documentation.
+  Reviewed 2026-12-13. The incidents monitor and its self-description are
+  checked against its own page. The observatory's About page could not be
+  fetched, so the scope of the policy database and indicators still rests
+  on working research reports.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - policy

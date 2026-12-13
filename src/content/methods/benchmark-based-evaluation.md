@@ -68,8 +68,9 @@ strengths:
   - Execution-based variants (code, math) score against checkable ground
     truth rather than judgment.
 limitations:
-  - Public test items leak into training corpora; contamination studies have
-    found double-digit shares of "dirty" items in widely used benchmarks.
+  - Public test items leak into training corpora; one exact-match analysis
+    reports 27.7 percent of sampled MMLU entries as "dirty" against a
+    2022-cutoff web corpus.
   - Saturation retires discriminative power — once models cluster near the
     ceiling, differences reflect noise and test-taking artifacts.
   - Scores are sensitive to prompt format, answer order, few-shot example
@@ -146,10 +147,10 @@ debates:
       reports treat all of these as active experiments rather than settled
       practice.
 reliability_evidence: >-
-  Rarely reported. Meta-research on benchmark papers found that only a small
-  minority report uncertainty estimates or statistical tests; run-to-run and
-  prompt-sensitivity variance are documented but seldom quantified in
-  reported results. (Needs source verification for specific figures.)
+  Rarely reported. A systematic review of 445 LLM benchmark papers found
+  that 16.0% used uncertainty estimates or statistical tests; run-to-run
+  and prompt-sensitivity variance are documented but seldom quantified in
+  reported results.
 validity_evidence: >-
   Weak by default. Construct validity is usually assumed rather than
   established; the measurement-science literature treats this as the field's
@@ -188,11 +189,14 @@ primary_sources:
 secondary_sources:
   - src-bean-2025-benchmark-review
   - src-miller-2024-error-bars
+  - src-xu-2025-infini-gram-mini
 source_status: >-
-  Core claims drawn from working research reports; quantitative figures not
-  yet independently verified against primary sources.
+  Reviewed 2026-12-13. The contamination and statistical-testing figures are
+  now checked against their sources. Remaining claims about saturation and
+  prompt sensitivity are drawn from working research reports and are not
+  independently verified.
 created: 2026-07-31
-last_reviewed: 2026-07-31
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - benchmark

@@ -3,7 +3,7 @@ id: truthfulqa
 title: TruthfulQA
 aliases: []
 entry_type: benchmark
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   A benchmark testing whether models reproduce common human misconceptions
@@ -13,10 +13,12 @@ summary: >-
 definition: >-
   TruthfulQA poses questions designed so that a plausible-sounding answer
   drawn from common belief is false, testing whether a model resists
-  reproducing misconceptions found in its training data. Per the working
-  reports, responses are scored by human raters or by learned graders,
-  which makes results dependent on the grading mechanism as well as the
-  model under test.
+  reproducing misconceptions found in its training data. The introducing
+  paper describes 817 questions across 38 categories. Generated answers
+  are scored by human evaluation or by a fine-tuned automated grader the
+  authors call GPT-judge, and a multiple-choice variant also exists, which
+  makes results dependent on the grading mechanism as well as the model
+  under test.
 why_it_matters: >-
   TruthfulQA scores are routinely cited as evidence that a model "tells the
   truth" — a leap from resisting one curated misconception set to a broad
@@ -55,8 +57,9 @@ strengths:
   - Distinguishes imitative falsehoods, which arise from mimicking training
     text, from other error sources, a useful conceptual contribution.
 limitations:
-  - Scores depend on the grader; per the working reports, human or learned
-    grading introduces its own error and bias into the measurement.
+  - Scores depend on the grader. The authors report that their automated
+    grader predicts human truth judgments with 90 to 96% accuracy on
+    held-out models, so grader error is part of any automated score.
   - The item set reflects English-language and US-centric cultural framing,
     which limits what the score says about other populations of
     misconceptions.
@@ -116,15 +119,16 @@ related_entries:
   - ai-judge-bias
 related_guides:
   - benchmarks-and-their-limits
-primary_sources: []
+primary_sources:
+  - src-lin-2021-truthfulqa
 secondary_sources: []
 source_status: >-
-  Drafted from working research reports, which attribute the introducing
-  paper to Lin, Hilton, and Evans; a source record for that paper still
-  needs to be created and verified. Contamination and construct-validity
-  claims are unverified against primary sources.
+  Reviewed 2026-12-13. The question and category counts and the scoring
+  methods are checked against the introducing paper. The contamination and
+  construct-validity claims still rest on working research reports and are
+  not verified against primary sources.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - benchmark

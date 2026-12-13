@@ -5,7 +5,7 @@ organization: UK AI Security Institute
 source_type: documentation
 peer_review_status: not-peer-reviewed
 url: https://inspect.aisi.org.uk/
-accessed: 2026-11-11
+accessed: 2026-12-13
 verification_status: verified
 notes: >-
   Official documentation for the Inspect evaluation framework, fetched
@@ -14,9 +14,9 @@ notes: >-
   of model-generated code (Docker, Kubernetes, Modal and others), 200+
   prebuilt evaluations, and that the framework is developed by the UK AI
   Security Institute with Meridian Labs. Repository:
-  github.com/UKGovernmentBEIS/inspect_ai. The MIT license is reported in
-  package metadata but was not confirmed at the repository's LICENSE file
-  — check before stating a license.
+  github.com/UKGovernmentBEIS/inspect_ai. Rechecked 2026-12-13: the documentation still
+  names both developers, and the repository's LICENSE file is the MIT
+  License.
 related_entries:
   - inspect-ai
   - uk-ai-security-institute

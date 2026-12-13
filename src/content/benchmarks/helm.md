@@ -4,7 +4,7 @@ title: HELM
 aliases:
   - Holistic Evaluation of Language Models
 entry_type: benchmark
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   A multi-scenario, multi-metric evaluation suite from Stanford CRFM that
@@ -12,10 +12,12 @@ summary: >-
   accuracy number, with an emphasis on transparent, reproducible reporting.
 definition: >-
   HELM evaluates models across a collection of scenarios and reports
-  multiple metrics per scenario. The working research reports describe its
-  aspect set as including accuracy, calibration, robustness, fairness,
-  toxicity, and efficiency, with scenario-specific scoring rules and logged
-  request-response records intended to support reproduction.
+  multiple metrics per scenario. The introducing paper measures seven
+  metrics (accuracy, calibration, robustness, fairness, bias, toxicity, and
+  efficiency) across 16 core scenarios where possible, adds targeted
+  evaluations for a total of 42 scenarios, and reports results for 30
+  models. The authors released all raw model prompts and completions and
+  describe HELM as a living benchmark that is updated over time.
 why_it_matters: >-
   HELM is the field's most prominent attempt to replace single-number
   leaderboards with multi-aspect, transparently logged reporting. It shows
@@ -49,6 +51,7 @@ scoring_mechanisms:
   - reference-based-metric
 evidence_class: research-convention
 maturity: established
+human_involvement: none
 organization: Stanford CRFM
 access_model: fully-open
 strengths:
@@ -129,14 +132,18 @@ related_guides:
   - benchmarks-and-their-limits
 primary_sources:
   - src-liang-2022-helm
-secondary_sources: []
+secondary_sources:
+  - src-crfm-reeval-docs
 source_status: >-
-  Drafted from working research reports. The aspect list, logging practices,
-  and later methodological additions reported there (including adaptive
-  testing based on item response theory) have not been independently
-  verified against primary sources.
+  Reviewed 2026-12-13. The metric list, scenario and model counts, and the
+  release of raw prompts and completions are checked against the
+  introducing paper's arXiv abstract; the earlier draft listed six aspects
+  and omitted bias. The later addition of adaptive testing based on item
+  response theory is checked against HELM's own documentation. The
+  limitations on contamination and saturation of component datasets still
+  rest on working research reports.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - benchmark

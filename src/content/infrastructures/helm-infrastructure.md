@@ -2,7 +2,7 @@
 id: helm-infrastructure
 title: HELM evaluation infrastructure
 entry_type: infrastructure
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   Stanford CRFM's open evaluation infrastructure behind the HELM suite:
@@ -44,6 +44,7 @@ scoring_mechanisms:
   - reference-based-metric
 evidence_class: research-convention
 maturity: established
+human_involvement: none
 organization: Stanford Center for Research on Foundation Models
 access_model: fully-open
 strengths:
@@ -51,8 +52,9 @@ strengths:
     what was measured — rare among leaderboards.
   - Standardized execution reduces the configuration variance that makes
     cross-paper comparisons unreliable.
-  - The working reports describe continued methodological development,
-    including adaptive-testing additions (needs verification).
+  - Development has continued. HELM's documentation describes an
+    extension for computerized adaptive testing based on item response
+    theory.
 limitations:
   - Infrastructure guarantees reproducible execution, not valid constructs —
     the scenarios inherit the validity limits of their underlying
@@ -115,11 +117,16 @@ related_guides:
   - benchmarks-and-their-limits
 primary_sources:
   - src-liang-2022-helm
+secondary_sources:
+  - src-crfm-reeval-docs
 source_status: >-
-  Drafted from working research reports; infrastructure details drawn from
-  the HELM paper record and reports, not yet independently verified.
+  Reviewed 2026-12-13. The release of raw prompts and completions and the
+  modular toolkit are checked against the introducing paper's arXiv
+  abstract, and the adaptive-testing extension against HELM's
+  documentation. Other infrastructure details still rest on working
+  research reports.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - harness

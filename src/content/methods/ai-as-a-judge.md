@@ -4,7 +4,7 @@ title: AI-as-a-judge
 aliases:
   - LLM-as-a-judge
 entry_type: method
-status: needs-verification
+status: partially-verified
 content_status: substantive-draft
 summary: >-
   Using a model to score, rank, or adjudicate another model's outputs.
@@ -198,12 +198,12 @@ reliability_evidence: >-
 validity_evidence: >-
   Task-dependent and incompletely established. The working reports cite
   judge–human correlations up to roughly 0.85 on well-specified extractive
-  QA — far above exact match or F1 — but agreement with subject-matter
-  experts falling to roughly 60–68 percent in expert domains such as
-  dietetics and mental health, with judges tracking lay preference better
-  than expert standards. Correlation with average human ratings is an
+  QA — far above exact match or F1 — a figure that is unverified. One case
+  study found subject-matter experts agreeing with LLM judges on overall
+  preference 68 percent of the time in dietetics and 64 percent in mental
+  health. Correlation with average human ratings is an
   incomplete validation target - it does not establish agreement at
-  decision thresholds or on safety-critical subgroups. Figures unverified.
+  decision thresholds or on safety-critical subgroups.
 reproducibility_notes: >-
   Requires the exact judge snapshot and date, the complete prompt and
   rubric, decoding settings, ordering and tie rules, and scoring code.
@@ -233,6 +233,7 @@ known_failure_modes:
   - Rubric ambiguity resolved differently by different judge models,
     making cross-judge numbers incomparable.
 related_entries:
+  - automated-auditing-agents
   - ai-judge-bias
   - reliability
   - construct-validity
@@ -246,13 +247,19 @@ related_guides:
   - constitutions-and-model-specifications
 primary_sources:
   - src-zheng-2023-llm-judge
-secondary_sources: []
+secondary_sources:
+  - src-szymanski-2024-llm-judge-experts
 source_status: >-
-  Drafted from working research reports; bias magnitudes, agreement
-  figures, and study attributions are unverified against primary sources.
-  The foundational LLM-as-a-judge source record is itself unverified.
+  Reviewed 2026-12-13. The foundational paper is now checked: it names
+  position, verbosity, and self-enhancement biases and reports over 80%
+  agreement between strong LLM judges and human preferences. The expert
+  agreement figures are checked against the case study that reports them;
+  an earlier draft gave a range of roughly 60 to 68 percent, and the source
+  reports 64 and 68 percent for overall preference. The swap-consistency
+  range, the code-judging order effect, and the 0.85 correlation figure
+  could not be traced to a source and remain unverified.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - llm-as-a-judge

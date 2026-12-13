@@ -4,7 +4,7 @@ title: MMLU
 aliases:
   - Measuring Massive Multitask Language Understanding
 entry_type: benchmark
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   A multiple-choice benchmark covering a broad range of academic and
@@ -12,7 +12,7 @@ summary: >-
   broad-knowledge instrument, it is now widely regarded as saturated and
   contaminated at the frontier.
 definition: >-
-  MMLU presents multiple-choice questions drawn from many academic and
+  MMLU presents multiple-choice questions drawn from 57 academic and
   professional subject areas and scores a model by the share of items where
   it selects the correct option. The instrument measures answer selection on
   a fixed English-language item set, not open-ended knowledge use.
@@ -43,6 +43,7 @@ scoring_mechanisms:
   - exact-match
 evidence_class: research-convention
 maturity: common-contested
+human_involvement: none
 access_model: fully-open
 strengths:
   - Broad subject coverage in a single cheap, fast instrument, which made it
@@ -58,8 +59,10 @@ limitations:
   - Frontier models cluster near the ceiling, so the instrument no longer
     discriminates between leading systems; the research reports describe it
     as effectively retired at the frontier.
-  - Independent analyses summarized in the reports describe label errors in a
-    nontrivial fraction of items (figures unverified).
+  - Answer keys contain errors. A 2024 re-annotation of 5,700 questions
+    across all 57 subjects estimates that 6.49% of MMLU questions contain
+    errors, with far higher rates in some subjects (57% of the analysed
+    Virology questions).
   - The multiple-choice format rewards option elimination and test-taking
     strategy, and scores are sensitive to answer ordering and prompt format.
   - The item set is English-language with a US-centric framing, and the
@@ -133,13 +136,15 @@ related_guides:
 primary_sources:
   - src-hendrycks-2021-mmlu
 secondary_sources:
+  - src-gema-2024-mmlu-redux
   - src-bean-2025-benchmark-review
 source_status: >-
-  Drafted from working research reports. Contamination rates, label-error
-  figures, and saturation claims are reported there but have not been
-  independently verified against primary sources.
+  Reviewed 2026-12-13. The subject count is checked against the introducing
+  paper's arXiv abstract, and the label-error figures against the abstract
+  of the re-annotation study. The contamination share and the saturation
+  claims still rest on working research reports and remain unverified.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - benchmark

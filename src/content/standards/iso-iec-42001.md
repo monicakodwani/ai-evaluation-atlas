@@ -43,6 +43,7 @@ scoring_mechanisms:
   - policy-rule-checking
 evidence_class: formal-standard
 maturity: emerging
+human_involvement: human-led
 organization: ISO/IEC JTC 1/SC 42
 strengths:
   - Certifiable, so an external certification body can attest that the
@@ -128,11 +129,13 @@ primary_sources:
   - src-iso-2023-42001
 secondary_sources: []
 source_status: >-
-  Drafted from working research reports. Publication date, committee
-  attribution, the ISO/IEC 42006 companion-standard details, and
-  certification-uptake claims are unverified against ISO publications.
+  Reviewed 2026-12-13. The ISO catalogue blocked automated fetching. A web
+  search of catalogue pages is consistent with the December 2023 publication
+  date, the JTC 1/SC 42 attribution, and a 2025 companion standard (ISO/IEC
+  42006), but that is a search-level reading, so these stay unverified.
+  Certification-uptake claims are unverified.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - management-system

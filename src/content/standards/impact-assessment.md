@@ -178,9 +178,11 @@ source_status: >-
   Updated from November 2026 research: the Canadian questionnaire
   structure and the US federal requirement (OMB M-25-21) are now backed by
   verified source records. European data-protection requirements and the
-  ISO/IEC 42005 identifier remain unverified against primary texts.
+  ISO/IEC 42005 identifier remain unverified against primary texts; a
+  December 2026 web search of the ISO catalogue is consistent with
+  ISO/IEC 42005:2025 but the catalogue page could not be fetched.
 created: 2026-07-31
-last_reviewed: 2026-11-11
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - governance

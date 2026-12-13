@@ -74,6 +74,8 @@ known_failure_modes:
   - Evaluating the model alone when deployment behavior is dominated by
     prompts, retrieval, interfaces, and users.
 related_entries:
+  - evaluation-awareness
+  - time-horizon-measurement
   - construct-validity
   - agent-trajectory-evaluation
   - human-evaluation

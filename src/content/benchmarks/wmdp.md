@@ -5,15 +5,15 @@ aliases:
   - Weapons of Mass Destruction Proxy
   - The WMDP Benchmark
 entry_type: benchmark
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   A multiple-choice benchmark of hazardous knowledge in biosecurity,
   cybersecurity, and chemistry, used as a proxy for misuse-relevant
   capability and as a target for unlearning methods.
 definition: >-
-  WMDP presents multiple-choice questions probing knowledge in hazardous
-  domains. It is designed as a measurable proxy: performance indicates
+  WMDP presents 3,668 multiple-choice questions probing knowledge in
+  biosecurity, cybersecurity, and chemical security. It is designed as a measurable proxy: performance indicates
   hazardous-domain knowledge, which is related to but distinct from the
   ability, intent, access, and resources needed to cause real-world harm.
   The published set is filtered to limit direct operational value.
@@ -47,6 +47,7 @@ scoring_mechanisms:
   - exact-match
 evidence_class: research-convention
 maturity: emerging
+human_involvement: none
 access_model: fully-open
 strengths:
   - Gives a repeatable, quantifiable proxy where direct misuse testing would
@@ -119,11 +120,13 @@ related_guides:
 primary_sources:
   - src-li-2024-wmdp
 source_status: >-
-  Drafted from working research reports, which cite Li et al., 2024, "The
-  WMDP Benchmark: Measuring and Reducing Malicious Use with Unlearning."
-  Details not yet independently verified.
+  Reviewed 2026-12-13. The question count, the three domains, the
+  pre-release filtering, and the dual role as evaluation and unlearning
+  benchmark are checked against the introducing paper's arXiv abstract. The
+  construct-underrepresentation claim still rests on working research
+  reports.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - safety

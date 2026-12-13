@@ -6,7 +6,7 @@ aliases:
   - Management-system certification
   - Safety cases
 entry_type: method
-status: needs-verification
+status: partially-verified
 content_status: substantive-draft
 summary: >-
   Evaluating AI through process standards, audits, conformity assessment,
@@ -225,11 +225,13 @@ primary_sources:
   - src-casper-2024-black-box-audits
 secondary_sources: []
 source_status: >-
-  Drafted from working research reports. Standard identifiers, jurisdictional
-  requirements, and the black-box-audit citation have not yet been checked
-  against primary sources.
+  Reviewed 2026-12-13. The black-box-audit argument is checked against the
+  paper's arXiv abstract and reworded to its own access categories.
+  Standard identifiers, dates, jurisdictional requirements (including the
+  statement about self-assessment under the EU AI Act), and adoption
+  figures have not yet been checked against primary sources.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - standards
@@ -274,10 +276,11 @@ undergo self-assessment rather than third-party examination.
 The audit literature distinguishes first-party (internal), second-party
 (contracted), and third-party (independent) audits, and treats two
 constraints as binding: independence and access. Casper et al. (2024) argue
-that black-box access — querying a model through an API — is insufficient
-for rigorous audits, because behavior can be observed but data governance,
-training practices, and internal controls cannot be verified; meaningful
-assurance requires access to training data, weights, or internals. Most
+that black-box access — querying a system and observing its outputs — is
+insufficient for rigorous audits. White-box access to weights,
+activations, and gradients permits stronger tests, and outside-the-box
+access to methodology, code, documentation, data, and internal evaluation
+findings lets auditors scrutinize the development process. Most
 third-party assessment today operates below that bar, on public information
 and API access. Where deeper access exists, it typically arrives through
 bespoke confidential contracts, which improves the evidence while removing

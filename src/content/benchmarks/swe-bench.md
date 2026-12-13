@@ -3,7 +3,7 @@ id: swe-bench
 title: SWE-bench
 aliases: []
 entry_type: benchmark
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   An execution-based software-engineering benchmark built from real
@@ -13,10 +13,12 @@ definition: >-
   SWE-bench draws its items from real GitHub repository issues. A model or
   agent is given the repository and the issue and must modify the codebase;
   the resolved rate is computed by executing the associated test suite. The
-  working reports describe variants within the family, including SWE-bench
-  Verified (for which contamination has been flagged) and SWE-bench Pro
-  (described as designed to resist contamination), and treat the family as
-  a leading instrument for coding-agent comparison.
+  original set holds 2,294 problems from 12 Python repositories. SWE-bench
+  Verified is a 500-problem subset screened by human annotators and
+  released in 2024; in February 2026 its co-creator stopped reporting it,
+  citing contamination and flawed tests. SWE-bench Pro holds 1,865
+  problems from 41 repositories, some held out or proprietary, and is
+  described by its authors as contamination-resistant.
 why_it_matters: >-
   SWE-bench resolved rates have become the headline number for coding
   agents, quoted in release announcements and product comparisons. Whether
@@ -59,14 +61,19 @@ strengths:
   - Working reports describe it as widely reported in frontier releases,
     enabling comparison of coding agents on a shared instrument.
 limitations:
-  - Scores confound the model with its scaffold — analyses cited in the
-    working reports find scaffolding choices can shift results by more than
-    the gap between model generations.
-  - The evaluation pipeline is reportedly gameable — one 2026 study is
-    reported to have made the full Verified item set pass by editing a
-    test-configuration file rather than solving tasks (unverified).
-  - Source issues and their fixes are public repository history, so
-    training contamination is plausible and hard to rule out.
+  - Scores confound the model with its scaffold. How large the scaffold
+    effect is remains disputed, and the figures reported in working
+    research material are unverified here.
+  - The evaluation pipeline is gameable. A 2026 audit preprint shows a
+    nine-line pytest configuration file that rewrites every test outcome,
+    passing all 500 Verified instances without solving a task, and reports
+    a separate exploit that passes 731 SWE-bench Pro entries.
+  - Verified's own tests are flawed. Its co-creator audited a subset that
+    models often failed and found at least 59.4% of those problems had
+    tests that reject correct solutions.
+  - Source issues and their fixes are public repository history. Verified's
+    co-creator reports that every frontier model it tested could reproduce
+    gold patches or problem-statement details for some tasks.
   - Test suites are incomplete oracles — passing tests is not the same as a
     correct, secure, or maintainable fix.
 appropriate_claims:
@@ -113,14 +120,14 @@ misconceptions:
   - misconception: The resolved rate is a property of the model.
     reality: >-
       It is a property of the model plus its scaffold, retries, and
-      budget. Analyses cited in the working reports find scaffolding
-      choices can shift results by more than the gap between model
-      generations.
+      budget. A number reported without those is not attributable to the
+      model alone, whatever the size of the scaffold effect turns out to
+      be.
   - misconception: If the tests pass, the task was genuinely solved.
     reality: >-
       Test suites are incomplete oracles, and the evaluation pipeline
-      itself has reportedly been gamed — an agent can satisfy the outcome
-      checker by editing test configuration rather than fixing the code.
+      itself has been gamed — a submitted test-configuration file can
+      make the outcome checker report every test as passed.
 questions_to_ask:
   - Which variant was run — original, Verified, Pro — and on the full
     item set or a subset?
@@ -160,6 +167,7 @@ known_failure_modes:
   - Scaffold and budget differences reported as if they were model
     differences.
 related_entries:
+  - benchmark-exploit-auditing
   - benchmark-based-evaluation
   - agent-trajectory-evaluation
   - humaneval
@@ -169,19 +177,25 @@ related_entries:
 related_guides:
   - benchmarks-and-their-limits
   - evaluating-agents-and-tool-use
-primary_sources: []
-secondary_sources: []
+primary_sources:
+  - src-jimenez-2023-swe-bench
+  - src-openai-2024-swe-bench-verified
+  - src-deng-2025-swe-bench-pro
+secondary_sources:
+  - src-wang-2026-benchjack
+  - src-openai-2026-swe-bench-verified-contamination
 source_status: >-
-  Drafted from working research reports only. The reports attribute the
-  benchmark to Jimenez et al. ("SWE-bench: Can Language Models Resolve
-  Real-World GitHub Issues?", 2023/2024); no source record has been created
-  or checked. The gaming demonstration (attributed in the reports to a UC
-  Berkeley team, 2026, including a roughly ten-line test-config edit
-  passing all Verified items) and the scaffold-sensitivity findings are
-  unverified figures and must be confirmed against primary sources before
-  citation.
+  Reviewed 2026-12-13. Problem and repository counts for the original set,
+  Verified, and Pro are checked against their introducing sources. The
+  gaming demonstration is checked against the audit preprint's full text;
+  the earlier draft described a roughly ten-line edit, and the source shows
+  a nine-line file. That preprint is not peer-reviewed. The contamination
+  and flawed-test findings come from the benchmark co-creator's own
+  analysis, not an independent audit. The size of the scaffold effect is
+  unverified; an earlier claim that it exceeds the gap between model
+  generations was removed because the sources found disagree.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - code

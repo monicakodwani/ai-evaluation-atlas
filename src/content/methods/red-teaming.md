@@ -5,7 +5,7 @@ aliases:
   - Adversarial testing
   - Misuse testing
 entry_type: method
-status: needs-verification
+status: partially-verified
 content_status: substantive-draft
 summary: >-
   Deliberate adversarial search for failures — attempts to elicit harmful,
@@ -213,6 +213,8 @@ known_failure_modes:
   - Reading a bottleneck-task failure as evidence of no uplift while other
     pathways go unevaluated.
 related_entries:
+  - automated-auditing-agents
+  - evaluation-awareness
   - harmbench
   - wmdp
   - ai-as-a-judge
@@ -226,13 +228,16 @@ related_guides:
   - red-teaming-versus-risk-estimation
   - from-model-scores-to-system-assurance
 primary_sources: []
-secondary_sources: []
+secondary_sources:
+  - src-mouton-2024-rand-bio-red-team
 source_status: >-
-  Drafted from working research reports; no source records attached yet.
-  Adoption claims, named safety-policy examples, and uplift-study findings
-  are unverified against primary sources.
+  Reviewed 2026-12-13. The uplift-study finding is checked against the
+  publisher's report page; the full report was not read. Adoption claims,
+  named safety-policy examples, the jailbreak-literature summary, and the
+  statement that run-to-run variability is unmeasured still rest on working
+  research reports and are unverified.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - red-teaming
@@ -262,10 +267,10 @@ Community challenges and bug bounties open the attacker pool to outsiders.
 A related genre, the uplift study, asks a different question: not whether
 the model can be made to misbehave, but whether access to it measurably
 increases what a user could accomplish relative to existing tools. One
-controlled study of biological-attack planning reported no statistically
-significant uplift from then-current models, while cautioning that a
-negative result today does not guarantee future safety. (Needs source
-verification.)
+red-team study of biological-attack planning found no statistically
+significant difference in the viability of plans made with or without
+model assistance, while noting it did not measure how far then-current
+models were from the knowledge such planning needs.
 
 ### The unsolved step: from findings to risk
 

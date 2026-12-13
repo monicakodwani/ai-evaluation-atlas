@@ -4,7 +4,7 @@ title: NIST AI Risk Management Framework
 aliases:
   - AI RMF
 entry_type: standard
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   Voluntary risk-management guidance for AI systems from the US National
@@ -14,7 +14,7 @@ summary: >-
   or pass-fail thresholds.
 definition: >-
   A process framework, not a measurement standard. The AI RMF (version 1.0
-  released in 2023; working reports give the identifier NIST AI 100-1)
+  published 26 January 2023 as NIST AI 100-1)
   structures how an organization should govern AI risk, map risks in
   context, measure them by methods the organization chooses, and manage
   the results. It names characteristics of trustworthy AI — reported as
@@ -54,6 +54,8 @@ scoring_mechanisms:
   - policy-rule-checking
 evidence_class: formal-standard
 maturity: emerging
+access_model: fully-open
+human_involvement: human-led
 organization: National Institute of Standards and Technology
 strengths:
   - Provides a shared vocabulary and structure for organizational AI risk
@@ -180,15 +182,16 @@ primary_sources:
   - src-nist-2023-ai-rmf
 secondary_sources: []
 source_status: >-
-  Drafted from working research reports. Identifier (NIST AI 100-1),
-  release date, and the list of trustworthiness characteristics are
-  unverified against NIST publications. November 2026 research clarified
-  the revision status: AI RMF 1.0 remains the current version, with a
-  revision "in progress" directed by the July 2025 America's AI Action
-  Plan; a claimed April 2026 "AI RMF 2.0" draft is uncorroborated and
-  contradicted by later checks — do not cite it.
+  Reviewed 2026-12-13. The identifier and publication date are checked
+  against the NIST publication page. The revision status changed since the
+  November review: the NIST framework page states that a draft version 2.0
+  was released on 9 December 2026, under the renamed title "Super
+  Intelligence Risk Management Framework", with comments open until
+  8 February 2027. The draft itself was not read, so this entry does not
+  describe its content. The list of trustworthiness characteristics is
+  still unverified against the framework text.
 created: 2026-07-31
-last_reviewed: 2026-11-11
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - risk-management
@@ -214,7 +217,9 @@ medical imaging, hiring, language generation, and infrastructure control —
 but it means that "we applied the AI RMF" is a claim about organizational
 process, never about measured system properties. A policymaker reading an
 RMF-alignment statement learns that risk-management activity occurred, not
-what was found. As of November 2026, version 1.0 remains current, with a
-revision in progress under the July 2025 America's AI Action Plan; NIST's
+what was found. On 9 December 2026 NIST released a draft version 2.0, the first update
+to the 2023 framework, with public comments open until 8 February 2027;
+version 1.0 remains the published version until that draft is finalized.
+NIST's
 draft TEVV-Athlon framework is the companion effort that would give the
 Measure function the methodological content the RMF itself never fixed.

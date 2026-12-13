@@ -3,12 +3,11 @@ id: nist-generative-ai-profile
 title: NIST Generative AI Profile
 aliases: []
 entry_type: standard
-status: needs-verification
+status: partially-verified
 content_status: stub
 summary: >-
   A companion profile to the NIST AI Risk Management Framework addressing
-  risks specific to generative AI. Working reports give the identifier
-  NIST-AI-600-1 and a July 2024 release. Voluntary, like the parent
+  risks specific to generative AI, published 26 July 2024 as NIST AI 600-1. Voluntary, like the parent
   framework; it suggests risk-management actions and evidence for
   generative systems but sets no pass-fail thresholds.
 definition: >-
@@ -41,6 +40,8 @@ scoring_mechanisms:
   - policy-rule-checking
 evidence_class: formal-standard
 maturity: emerging
+access_model: fully-open
+human_involvement: human-led
 organization: National Institute of Standards and Technology
 strengths:
   - Extends the AI RMF's process structure to generative-AI-specific
@@ -99,15 +100,17 @@ related_entries:
   - conformity-assessment
 related_guides:
   - from-model-scores-to-system-assurance
-primary_sources: []
+primary_sources:
+  - src-nist-2024-genai-profile
 secondary_sources:
   - src-nist-2023-ai-rmf
 source_status: >-
-  Stub drafted from working research reports. The identifier NIST-AI-600-1
-  and the July 2024 date are as reported there and unverified; a dedicated
-  source record for the profile document itself has not yet been created.
+  Reviewed 2026-12-13. The identifier, publication date, and the document's
+  description as a cross-sectoral companion profile are checked against the
+  NIST publication page. The profile text was not read; its content summary
+  still rests on working research reports. The entry remains a stub.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - risk-management

@@ -3,7 +3,7 @@ id: humaneval
 title: HumanEval
 aliases: []
 entry_type: benchmark
-status: needs-verification
+status: partially-verified
 content_status: outline
 summary: >-
   An execution-based benchmark of small, function-level programming
@@ -14,9 +14,11 @@ summary: >-
 definition: >-
   HumanEval presents short programming problems that ask a model to complete
   a function; generated code is executed against held test cases and scored
-  by whether the tests pass, conventionally reported as pass@k. The working
-  reports describe the item set as small and function-level, which bounds
-  what the score can say about software engineering more broadly.
+  by whether the tests pass, conventionally reported as pass@k. The
+  introducing paper describes 164 hand-written problems, each with a
+  function signature, docstring, body, and unit tests (7.7 tests per
+  problem on average). The item set is small and function-level, which
+  bounds what the score can say about software engineering more broadly.
 why_it_matters: >-
   HumanEval established execution-based scoring for code generation and
   anchored several years of progress claims about coding models. It is
@@ -45,6 +47,7 @@ scoring_mechanisms:
   - execution-based
 evidence_class: research-convention
 maturity: common-contested
+human_involvement: none
 access_model: fully-open
 strengths:
   - Execution-based scoring checks generated code against runnable tests,
@@ -132,12 +135,12 @@ primary_sources:
   - src-chen-2021-humaneval
 secondary_sources: []
 source_status: >-
-  Drafted from working research reports, which attribute the introducing
-  paper to Chen et al. (2021) and describe the item set as roughly 164 small
-  problems; the item count, authorship, and saturation and contamination
-  claims are unverified against primary sources.
+  Reviewed 2026-12-13. The item count (164 hand-written problems), task
+  format, and functional-correctness scoring are checked against the
+  introducing paper. The saturation and contamination claims still rest on
+  working research reports and are not verified against primary sources.
 created: 2026-07-31
-last_reviewed: 2026-08-03
+last_reviewed: 2026-12-13
 reviewer: Monica Kodwani
 tags:
   - benchmark
