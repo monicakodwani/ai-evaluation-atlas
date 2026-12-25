@@ -1,0 +1,199 @@
+/* AI Evaluation Atlas: a machine-read answer sheet. Form green, white paper, pencil. */
+@font-face{font-family:Archivo;src:url(archivo-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --bg:#fff;--tint:#e2f4ea;--panel:#fff;--ink:#17231d;--body-c:#26352d;--muted:#46594f;--navy:#0b6b43;--navy-ink:#fff;--teal:#0b6b43;--teal-tint:#d3eedf;
+  --rust:#a83210;--rust-tint:#fff1ea;--green:#0b6b43;--green-tint:#e2f4ea;--gray-badge:#46594f;--gray-tint:#eef6f1;--rule:#a9d8bf;--rule-strong:#2f9a68;
+  --pencil:#3b3b44;--faint:#a5a5b0;--line:#2f9a68;
+  --serif:Archivo,"Helvetica Neue",Arial,sans-serif;--sans:var(--serif);--mono:var(--serif);--container:78rem;
+}
+:root[data-theme=dark]{
+  --bg:#0e2119;--tint:#173427;--panel:#122a20;--ink:#effaf4;--body-c:#d5e8dd;--muted:#a3c2b2;--navy:#7fdcae;--navy-ink:#0e2119;--teal:#7fdcae;--teal-tint:#1d4533;
+  --rust:#ffab8a;--rust-tint:#3a2219;--green:#7fdcae;--green-tint:#173427;--gray-badge:#a3c2b2;--gray-tint:#173427;--rule:#2b5b45;--rule-strong:#4a9a76;--pencil:#f1f1f6;--faint:#75858f;--line:#4a9a76;
+}
+body{font-size:17px;font-variation-settings:normal}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.005em;font-weight:750}
+h1{font-stretch:112%;font-weight:800}
+.kicker,.entry-card .type-line,.entry-aside h2,.toc h2,.stage-cols h3,.evidence-grid .cell h3,.eb-block h3,.mc-label,.purpose-grid h3,.debate-positions dt,.compare-table th[scope=row],.atlas-table thead th,.filter-group legend,.filter-group summary,.footer-ethos{text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:700}
+
+/* timing marks down the edge, as on the paper */
+@media (min-width:64rem){
+  body{position:relative}
+  main#main-content::before{content:"";position:absolute;left:0;top:140px;bottom:0;width:30px;background:repeating-linear-gradient(var(--ink) 0 7px,transparent 7px 27px);pointer-events:none}
+}
+.atlas-header{background:var(--tint);border-bottom:2px solid var(--line)}
+.atlas-brand .name{font-weight:800;font-stretch:112%}
+.atlas-nav a[aria-current=page],.atlas-nav a[aria-current=true]{border-bottom:0;font-weight:750;color:var(--ink)}
+.atlas-nav a[aria-current=page]::before,.atlas-nav a[aria-current=true]::before{content:"";display:inline-block;width:15px;height:10px;border-radius:48% 52% 45% 55%;background:var(--pencil);margin-right:6px}
+.btn,.theme-toggle,.menu-toggle,.nav-search input,.view-toggle,.explore-search,.explore-controls select,.entry-card,.entry-aside,.debate-box,.misconception-box,.claim-boundary,.draft-notice,.related-list a,.table-wrap,.compare-table-wrap,.stage-block,.entry-point,.lifecycle-strip a,.eb-produces p,.evidence-grid .cell{border-radius:0}
+.section-head{border-top:2px solid var(--line)}
+.section-head h2{font-size:1.7rem}
+
+/* front page: the name, filled in */
+.sheet-top{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(17rem,1fr);gap:2.6rem;align-items:end;padding-top:1.8rem}
+.namegrid{width:100%;height:auto;display:block}
+.namegrid .box{fill:var(--bg);stroke:var(--line);stroke-width:1.6}
+.namegrid .band{fill:var(--tint)}
+.namegrid ellipse{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.namegrid text{font:600 9.5px Archivo,Arial,sans-serif;fill:var(--line);text-anchor:middle}
+.namegrid .big{font:800 31px Archivo,Arial,sans-serif;fill:var(--pencil)}
+.namegrid .pencil{fill:var(--pencil)}
+.sheet-words>*+*{margin-top:1.1rem}
+.sheet-words .subheading{font-size:clamp(1.5rem,2.3vw,1.95rem);line-height:1.18;font-weight:750;color:var(--ink)}
+.sheet-words .go{display:flex;gap:.7rem;flex-wrap:wrap}
+
+/* front page: the answers */
+.answer-section{margin-top:4rem;scroll-margin-top:5rem}
+.answer-section h2{font-size:1.9rem;font-weight:800}
+.how-marked{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 3rem;margin:.5rem 0 1rem}
+.how-marked p{max-width:36rem}
+.how-marked ul{list-style:none;padding:0}
+.how-marked li{display:flex;align-items:center;gap:.6rem}
+.answers-wrap{overflow-x:auto;position:relative;contain:paint}
+.answers{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.2}
+.answers thead th{vertical-align:bottom;height:10.2rem;padding:0 0 .5rem;font-weight:600}
+.answers thead a{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;color:var(--ink);white-space:nowrap}
+.answers thead a:hover,.answers tbody a:hover{text-decoration:underline}
+.answers .group th{background:var(--navy);color:var(--navy-ink);text-align:left;padding:.42rem .7rem;font-weight:750;font-size:1rem}
+.answers .group b{font-weight:500;margin-left:.3rem}
+.answers tbody th[scope=row]{text-align:left;font-weight:500;padding:.33rem .8rem .33rem .7rem;min-width:15rem}
+.answers tbody th[scope=row] a{color:var(--ink);text-decoration:none}
+.answers tbody tr:nth-child(odd):not(.group){background:var(--tint)}
+.answers td{text-align:center;padding:0;width:2.7rem}
+.answers tbody tr:not(.group):hover{background:var(--teal-tint)}
+.answers i,.how-marked i{display:inline-block;width:22px;height:14px;border:1.3px solid var(--line);border-radius:50%;background:var(--bg);vertical-align:middle;flex:none}
+i.on.part{background:var(--pencil)!important;border-color:var(--pencil)!important}
+i.on.needs{background:var(--faint)!important;border-color:var(--faint)!important}
+i.v1{border-radius:47% 53% 50% 50%/58% 46% 54% 42%!important;transform:rotate(-4deg) scale(1.05)}
+i.v2{border-radius:55% 45% 42% 58%/45% 60% 40% 55%!important;transform:rotate(3deg) scale(1.03,1.12)}
+i.v3{border-radius:44% 56% 58% 42%/56% 44% 60% 40%!important;transform:rotate(-7deg) scale(1.1,1)}
+i.v4{border-radius:52% 48% 46% 54%/40% 58% 42% 60%!important;transform:rotate(5deg) scale(1.02,1.08)}
+
+/* inside: tags become marked bubbles */
+.badge{border:0!important;background:none!important;color:var(--body-c)!important;padding:0;font-size:.86rem;font-weight:500;letter-spacing:0;margin-right:.7rem;gap:.45em}
+.badge::before{content:"";width:17px;height:11px;border-radius:48% 52% 45% 55%/55% 45% 58% 42%;border:1.3px solid var(--line);background:var(--bg);flex:none}
+.badge-status-partially-verified::before,.badge-status-verified::before,.badge-evidence::before,.badge-maturity::before,.badge-type::before{background:var(--pencil);border-color:var(--pencil)}
+.badge-status-needs-verification::before{background:var(--faint);border-color:var(--faint)}
+.entry-card{border:1.5px solid var(--line);padding:1rem 1.1rem}
+.entry-card .type-line{background:var(--tint);margin:-1rem -1.1rem .2rem;padding:.45rem 1.1rem;color:var(--ink);font-size:.9rem;flex-wrap:wrap}
+.entry-card h3{font-size:1.25rem}
+.entry-card .not-establish{border:0;padding:0}
+.compare-pick input,.filter-group input{appearance:none;width:22px!important;height:14px!important;border:1.3px solid var(--line);border-radius:50%;background:var(--bg);margin-top:.35rem!important;cursor:pointer}
+.compare-pick input{margin-top:0!important}
+.compare-pick input:checked,.filter-group input:checked{background:var(--pencil);border-color:var(--pencil);border-radius:47% 53% 50% 50%/58% 46% 54% 42%;transform:rotate(-4deg) scale(1.08)}
+.entry-header{border-bottom:2px solid var(--line)}
+.entry-header h1{font-size:clamp(2.1rem,4.8vw,3.3rem)}
+.why-matters,.status-note{border:0;background:var(--tint);border-radius:0}
+.misconception-box,.stage-block,.stage-block .common-failure,.guide-prose blockquote,.source-list li{border-left-width:1.5px}
+.misconception-box,.stage-block,.debate-box,.entry-point,.entry-aside{border:1.5px solid var(--line)}
+.stage-block .common-failure{border:0;border-radius:0}
+.guide-prose blockquote,.source-list li{border-left-color:var(--line)}
+.epigraph,.footer-tagline{font-style:normal}
+.claim-list li{padding-left:2.1rem!important}
+.claim-list li::before{content:""!important;width:19px;height:12px;border:1.3px solid var(--line);border-radius:50%;left:0!important;top:.42rem!important}
+.appropriate-claims .claim-list li::before,.eb-combine .claim-list li::before{background:var(--pencil);border-color:var(--pencil);border-radius:47% 53% 50% 50%/58% 46% 54% 42%!important;transform:rotate(-4deg)}
+.claim-boundary .claim-list li::before{border-color:var(--rust);background:none}
+.qta-list li::before,.path-steps li::before{border-radius:0!important}
+.atlas-footer{border-top:2px solid var(--line)}
+/* the password screen */
+html[data-gate=locked] .gate-overlay{background:var(--tint)!important}
+.gate-overlay .gate-card{border:1.5px solid var(--line)!important;border-radius:0!important;background:var(--bg)!important;color:var(--ink)!important}
+.gate-overlay .gate-card input,.gate-overlay .gate-card button{border-radius:0!important}
+.gate-overlay .gate-card button{background:var(--navy)!important;color:var(--navy-ink)!important}
+.gate-overlay .gate-kicker{text-transform:none!important;letter-spacing:0!important;font-size:1rem!important;opacity:1!important;font-weight:700}
+@media (max-width:60rem){.sheet-top{grid-template-columns:minmax(0,1fr);gap:1.4rem}}
+@media (max-width:46rem){
+  main{padding:0 1rem 3rem}
+  .answers tbody th[scope=row]{min-width:9.5rem;position:sticky;left:0;background:inherit;font-size:.88rem;padding-left:.4rem;z-index:1}
+  .answers tbody tr:nth-child(even):not(.group){background:var(--bg)}
+  .answers td{width:auto;min-width:2.1rem}
+  .answers .group th{position:static}
+}
+
+/* the student's pencil and the marker's red pen */
+@font-face{font-family:"Nanum Pen";src:url(nanum-pen-script-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Patrick Hand";src:url(patrick-hand-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--red:#cf1f1f}:root[data-theme=dark]{--red:#ff8a80}
+.misconception-grid{display:block!important}
+.misconception-box{border:0!important;background:none!important;padding:0 0 0 3.2rem!important;margin:0 0 2rem!important;position:relative}
+.misconception-box::before{content:"";position:absolute;left:.1rem;top:.35rem;width:2.1rem;height:2.1rem;background:linear-gradient(45deg,transparent 46.5%,var(--red) 46.5% 53.5%,transparent 53.5%),linear-gradient(-45deg,transparent 46.5%,var(--red) 46.5% 53.5%,transparent 53.5%);transform:rotate(-6deg)}
+.misconception-box .mc-myth{font:400 1.95rem/1.12 "Nanum Pen",cursive;color:var(--pencil);border-bottom:1.5px solid var(--line);padding-bottom:.25rem;margin:0 0 .5rem;font-style:normal}
+.misconception-box .mc-reality{font:400 1.3rem/1.32 "Patrick Hand",cursive;color:var(--red);margin:0}
+
+.quiz{background:var(--tint);padding:1.8rem clamp(1rem,3vw,2.4rem) 2rem;margin:2.4rem 0;position:relative}
+.quiz h2{font-size:2.1rem;margin:0}
+.quiz .lead{font-size:1.15rem;margin:.3rem 0 1rem}
+.quiz ol{list-style:none;padding:0;margin:0;counter-reset:q}
+.quiz li{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.2rem 1rem;padding:.85rem 0;border-top:1.5px solid var(--rule);counter-increment:q;margin:0}
+.quiz li::before{content:counter(q);font-weight:800;font-size:1.15rem;grid-row:1/3}
+.quiz li>p{margin:0;max-width:44rem;font-size:1.08rem;line-height:1.4}
+.pick{display:flex;gap:1.1rem;align-self:start}
+.pick label{display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;font-weight:700;min-height:28px}
+.pick input{appearance:none;width:30px;height:19px;border:1.5px solid var(--line);border-radius:50%;background:var(--bg);margin:0;cursor:pointer}
+.pick input:hover{background:var(--teal-tint)}
+.pick input:checked{background:var(--pencil);border-color:var(--pencil);border-radius:47% 53% 50% 50%/58% 46% 54% 42%;transform:rotate(-5deg) scale(1.08)}
+.quiz .red{display:none;grid-column:2/4;font:400 1.28rem/1.3 "Patrick Hand",cursive;color:var(--red)}
+.quiz .red b{display:none;font-weight:400}
+.quiz li:has(input:checked) .red{display:block}
+.quiz .can:has([value=y]:checked) .r,.quiz .cannot:has([value=n]:checked) .r,.quiz .can:has([value=n]:checked) .w,.quiz .cannot:has([value=y]:checked) .w{display:inline}
+.quiz .tally{position:absolute;right:clamp(1rem,3vw,2.4rem);top:1rem;font:400 3rem/1 "Nanum Pen",cursive;color:var(--red);border:3px solid var(--red);border-radius:50% 46% 52% 48%;padding:.45rem 1.1rem .3rem;margin:0;transform:rotate(-7deg)}
+.quiz .tally[hidden]{display:none}
+
+.measured{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:center;margin:.9rem 0}
+.measured span{color:var(--muted)}.measured b{font-weight:650;display:inline-flex;align-items:center;gap:.45rem}
+.measured i{display:inline-block;width:22px;height:14px;border-radius:50%}
+
+@media print{.quiz{display:none}}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.6rem 3.4rem;align-items:center;margin:4.2rem 0}
+main>.case:nth-of-type(even):not(.one) .case-pic{order:2}
+main>.case:nth-of-type(even):not(.one){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.case.one{margin:2.4rem 0}
+.case figure{margin:0}.case figure+figure{margin-top:1.4rem}
+.case svg{display:block;width:100%;height:auto}
+.case .o{fill:var(--bg);stroke:var(--line);stroke-width:1.3}
+.case .ok{fill:var(--pencil)}.case .faint{fill:var(--faint)}.case .no{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round}
+.case figcaption{font:400 1.45rem/1.15 "Nanum Pen",cursive;color:var(--pencil);margin-top:.55rem}
+.case h2{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:800;line-height:1.08;margin:.1rem 0 .8rem}
+.case .when{color:var(--muted);margin:0}
+.case-say>p{margin:0 0 .8rem;max-width:36rem}
+.case-say .ask{font:400 1.5rem/1.25 "Patrick Hand",cursive;color:var(--red)}
+.case-say .src,.case-say .more{font-size:.95rem;margin-bottom:.35rem}
+.typed{position:relative;display:flex;flex-direction:column;gap:.5rem;font:400 clamp(2.4rem,5vw,3.6rem)/1.1 "Nanum Pen",cursive;color:var(--pencil)}
+.typed span{border-bottom:1.5px solid var(--line);padding:.1em .15em 0}
+.typed .ringed::after{content:"";display:inline-block;width:.75em;height:.45em;margin-left:.4em;border:3px solid var(--red);border-radius:50%;background:none}
+.typed .ringed{color:var(--red)}
+.typed svg{position:absolute;right:8%;top:-14%;width:38%!important}.typed svg path{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.foot-note{color:var(--muted);max-width:44rem}
+
+.guide-card{display:grid!important;grid-template-columns:62px minmax(0,1fr);gap:1.2rem}
+.guide-card .type-line{margin:0 0 .3rem!important;background:none!important;padding:0!important}
+.guide-card h2{font-size:1.55rem!important;line-height:1.12;margin:.2rem 0 .5rem}
+.number{width:100%;max-width:74px;height:auto;display:block}
+.number ellipse,.nine ellipse{fill:var(--bg);stroke:var(--line);stroke-width:1.3}.number text{font:600 8.5px Archivo,Arial,sans-serif;fill:var(--line);text-anchor:middle}
+.number .big{font:800 23px Archivo,Arial,sans-serif;fill:var(--pencil)}.number .pencil,.nine .pencil{fill:var(--pencil)}
+.with-number{display:grid;grid-template-columns:84px minmax(0,1fr);gap:2rem}
+.nine{width:200px;height:auto;display:block;margin-bottom:.3rem}
+.stage-block h2{font-size:2.1rem!important}
+.stage-block .wrong{font:400 1.45rem/1.3 "Patrick Hand",cursive;color:var(--red);max-width:44rem;margin:.6rem 0 1.2rem;padding-left:2.6rem;position:relative}
+.stage-block .wrong::before{content:"";position:absolute;left:0;top:.3rem;width:1.7rem;height:1.7rem;background:linear-gradient(45deg,transparent 46%,var(--red) 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--red) 46% 54%,transparent 54%);transform:rotate(-6deg)}
+@media (max-width:52rem){
+  .case,main>.case:nth-of-type(even):not(.one){grid-template-columns:minmax(0,1fr);margin:3rem 0}
+  main>.case:nth-of-type(even):not(.one) .case-pic{order:0}
+  .quiz li{grid-template-columns:1.4rem minmax(0,1fr)}.pick{grid-column:2}.quiz .red{grid-column:2}
+  .quiz li::before{grid-row:1/4}
+  .with-number{grid-template-columns:52px minmax(0,1fr);gap:1.1rem}
+  .misconception-box{padding-left:2.5rem!important}.misconception-box::before{width:1.6rem;height:1.6rem}
+}
+
+/* one mistake per card, in the marker's hand */
+.entry-card .not-establish{font:400 1.18rem/1.28 "Patrick Hand",cursive;color:var(--red)}
+.entry-card .not-establish strong{font:600 .8rem Archivo,Arial,sans-serif;display:block;color:var(--muted)}
+.tax-level{position:relative;padding-right:270px!important}
+.tax-level .mistake{font:400 1.35rem/1.25 "Patrick Hand",cursive;color:var(--red)}
+.tax-level h3{font-size:1.7rem}
+.nest{position:absolute;right:0;top:0;width:240px;height:auto}
+.nest ellipse{fill:var(--bg);stroke:var(--line);stroke-width:1.3}.nest .here{fill:var(--pencil)}.nest .in{fill:var(--bg)}
+@media (max-width:52rem){
+  .tax-level{padding-right:0!important}.nest{position:static;width:120px;display:block;margin-bottom:.6rem}
+  .quiz h2{padding-right:6rem}.quiz .tally{font-size:2.2rem;padding:.35rem .8rem .2rem;top:1.2rem}
+}
+.entry-main,.entry-header,.entry-aside,.quiz,.case{min-width:0;overflow-wrap:anywhere}

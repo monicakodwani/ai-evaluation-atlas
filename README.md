@@ -19,6 +19,8 @@ astro.config.mjs          site/base config (base = /ai-evaluation-atlas)
 package.json              scripts: dev, build, preview, check
 public/                   favicon, social card (static assets)
 templates/                copyable frontmatter templates (not built)
+look/                     how the atlas is dressed on atpause.org (not built)
+cases/                    real cases shown on atpause.org (not built)
 src/
 ├── config.ts             version number, names, tagline, URLs  ← edit version here
 ├── content.config.ts     frontmatter schemas (build fails on bad values)
@@ -43,6 +45,18 @@ src/
 ├── layouts/              page shells (AtlasLayout, EntryLayout, GuideLayout)
 └── pages/                routes (home, explore, taxonomy, lifecycle, …)
 ```
+
+## The copy on PAUSE
+
+https://atpause.org/atlases/ai-evaluation/ shows this atlas with a look of its
+own. This site does not use either folder.
+
+- `look/look.mjs` changes the built pages. `look/inside.mjs` turns each entry's
+  own claims into questions to answer, puts the red pen on the misconceptions,
+  and writes the Cases page. `look/files/` has the stylesheet, script and fonts.
+- `cases/cases.mjs` holds things that really happened. Each names its source,
+  and `on` lists the entries and guides it also appears on. They are not part
+  of the reviewed entries. Read the source again before writing any number.
 
 ## Public routes
 
