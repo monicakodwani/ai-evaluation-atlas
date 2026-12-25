@@ -7,7 +7,7 @@ its results can actually support.
 
 An independent research project by [Monica Kodwani](https://monicakodwani.github.io/).
 
-- **Live site (once deployed):** https://monicakodwani.github.io/ai-evaluation-atlas/
+- **Live site:** https://atpause.org/atlases/ai-evaluation/
 - **Stack:** Astro 5 + TypeScript, static generation, Markdown content with
   build-validated frontmatter, minimal client-side JavaScript, no tracking,
   no runtime APIs.
@@ -46,10 +46,12 @@ src/
 └── pages/                routes (home, explore, taxonomy, lifecycle, …)
 ```
 
-## The copy on PAUSE
+## Where it is shown
 
-https://atpause.org/atlases/ai-evaluation/ shows this atlas with a look of its
-own. This site does not use either folder.
+The atlas is at https://atpause.org/atlases/ai-evaluation/, with a look of its own.
+Building this project alone gives the plain version. The old address,
+monicakodwani.com/ai-evaluation-atlas/, only sends people to PAUSE
+(`scripts/leave_forwarding.mjs`, run by the deploy workflow).
 
 - `look/look.mjs` changes the built pages. `look/inside.mjs` turns each entry's
   own claims into questions to answer, puts the red pen on the misconceptions,
@@ -107,13 +109,8 @@ npm run build && npx --yes linkinator "file://$(pwd)/dist/index.html" --recurse 
    different repo name, change `base` to match.)
 2. Push this project to it (`main` branch).
 3. In the repository settings, set **Pages → Source → GitHub Actions**.
-4. `.github/workflows/deploy.yml` builds and deploys on every push to
-   `main`.
-
-The personal website repository is unaffected; if you want an "Atlas" link
-in its navigation, add
-`<li><a href="/ai-evaluation-atlas/">Atlas</a></li>` to the nav list of its
-HTML pages.
+4. `.github/workflows/deploy.yml` runs on every push to `main`. It builds the
+   site, then replaces the pages with notes that lead to atpause.org.
 
 ## How to add a new entry
 
